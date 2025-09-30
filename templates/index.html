@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 WaveAI v3 Ultimate</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #4A90E2;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-link {
+            padding: 0.75rem 1.5rem;
+            background: #4A90E2;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: #357ABD;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .hero-btn {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.95);
+            color: #4A90E2;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-primary:hover {
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-3px);
+        }
+
+        /* Features Grid */
+        .features {
+            padding: 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 3rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Agents Section */
+        .agents {
+            padding: 4rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .agents-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .agents-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 3rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .agent-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .agent-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+
+        .agent-avatar {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .agent-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .agent-role {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .agent-skills {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: #4A90E2;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .cta-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .cta-description {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #4A90E2, #357ABD);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.2);
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .nav-link {
+                text-align: center;
+                width: 100%;
+            }
+
+            .features-title,
+            .agents-title {
+                font-size: 2rem;
+            }
+
+            .cta-container {
+                padding: 2rem;
+            }
+
+            .cta-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .feature-card,
+            .agent-card {
+                padding: 1.5rem;
+            }
+
+            .features,
+            .agents {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card,
+        .agent-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .agent-card:nth-child(1) { animation-delay: 0.1s; }
+        .agent-card:nth-child(2) { animation-delay: 0.2s; }
+        .agent-card:nth-child(3) { animation-delay: 0.3s; }
+        .agent-card:nth-child(4) { animation-delay: 0.4s; }
+        .agent-card:nth-child(5) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">🌊 WaveAI v3 Ultimate</a>
+            <div class="nav-links">
+                <a href="/chat" class="nav-link">💬 Chat</a>
+                <a href="/settings" class="nav-link">⚙️ Paramètres</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="hero-title">🌊 WaveAI v3 Ultimate</h1>
+        <p class="hero-subtitle">
+            La plateforme IA la plus avancée avec 5 agents spécialisés, reconnaissance vocale et intelligence artificielle de pointe.
+            <br>Surfez sur la vague de l'innovation !
+        </p>
+        <div class="hero-buttons">
+            <a href="/chat" class="hero-btn btn-primary">
+                🚀 Commencer le Chat
+            </a>
+            <a href="/settings" class="hero-btn btn-secondary">
+                ⚙️ Configurer les APIs
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="features-title">✨ Fonctionnalités Avancées</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎤</div>
+                <h3 class="feature-title">Reconnaissance Vocale</h3>
+                <p class="feature-description">
+                    Parlez directement à vos agents IA. La reconnaissance vocale avancée transforme votre voix en texte instantanément.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3 class="feature-title">IA Multi-Modèles</h3>
+                <p class="feature-description">
+                    OpenAI GPT-3.5/4, Anthropic Claude 3, et IA hors ligne. Choisissez le meilleur modèle pour chaque tâche.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3 class="feature-title">Design Responsive</h3>
+                <p class="feature-description">
+                    Interface moderne et optimisée pour tous les appareils. Parfait sur PC, tablette et smartphone.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Temps Réel</h3>
+                <p class="feature-description">
+                    Conversations fluides et instantanées avec vos agents IA. Réponses intelligentes en quelques secondes.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3 class="feature-title">Sécurisé</h3>
+                <p class="feature-description">
+                    Vos clés API sont chiffrées et sécurisées. Vos conversations restent privées et confidentielles.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3 class="feature-title">Multi-Langues</h3>
+                <p class="feature-description">
+                    Interface en français avec support de multiples langues pour vos conversations avec l'IA.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agents Section -->
+    <section class="agents">
+        <div class="agents-container">
+            <h2 class="agents-title">🤖 Nos 5 Agents Spécialisés</h2>
+            <div class="agents-grid">
+                <div class="agent-card">
+                    <div class="agent-avatar">💬</div>
+                    <h3 class="agent-name">Kai</h3>
+                    <p class="agent-role">Assistant Conversationnel</p>
+                    <div class="agent-skills">
+                        <span class="skill-tag">Chat général</span>
+                        <span class="skill-tag">Conseils</span>
+                        <span class="skill-tag">Polyvalent</span>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <div class="agent-avatar">🎯</div>
+                    <h3 class="agent-name">Alex</h3>
+                    <p class="agent-role">Expert Productivité</p>
+                    <div class="agent-skills">
+                        <span class="skill-tag">Organisation</span>
+                        <span class="skill-tag">Efficacité</span>
+                        <span class="skill-tag">Gestion temps</span>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <div class="agent-avatar">💼</div>
+                    <h3 class="agent-name">Lina</h3>
+                    <p class="agent-role">Spécialiste LinkedIn</p>
+                    <div class="agent-skills">
+                        <span class="skill-tag">Networking</span>
+                        <span class="skill-tag">Carrière</span>
+                        <span class="skill-tag">Profil pro</span>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <div class="agent-avatar">📱</div>
+                    <h3 class="agent-name">Marco</h3>
+                    <p class="agent-role">Expert Social Media</p>
+                    <div class="agent-skills">
+                        <span class="skill-tag">Marketing</span>
+                        <span class="skill-tag">Contenu</span>
+                        <span class="skill-tag">Stratégie</span>
+                    </div>
+                </div>
+
+                <div class="agent-card">
+                    <div class="agent-avatar">📅</div>
+                    <h3 class="agent-name">Sofia</h3>
+                    <p class="agent-role">Experte Planning</p>
+                    <div class="agent-skills">
+                        <span class="skill-tag">Calendrier</span>
+                        <span class="skill-tag">Événements</span>
+                        <span class="skill-tag">Projets</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-container">
+            <h2 class="cta-title">🚀 Prêt à Commencer ?</h2>
+            <p class="cta-description">
+                Configurez vos clés API OpenAI ou Anthropic et commencez à discuter avec nos agents IA spécialisés dès maintenant !
+            </p>
+            <a href="/settings" class="cta-button">
+                ⚙️ Configurer mes APIs
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>🌊 WaveAI v3 Ultimate - Surfez sur la vague de l'IA | Développé avec ❤️</p>
+    </footer>
+
+    <script>
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observer tous les éléments animés
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.feature-card, .agent-card');
+            
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+
+        // Vérification du statut des APIs au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAPIStatus();
+        });
+
+        async function checkAPIStatus() {
+            try {
+                const response = await fetch('/api/test_apis', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    const hasWorkingAPI = data.results.openai?.success || data.results.anthropic?.success;
+                    
+                    if (hasWorkingAPI) {
+                        // Modifier le bouton CTA si APIs configurées
+                        const ctaButton = document.querySelector('.cta-button');
+                        ctaButton.innerHTML = '🚀 Commencer le Chat';
+                        ctaButton.href = '/chat';
+                    }
+                }
+            } catch (error) {
+                // Silencieux si erreur
+            }
+        }
+    </script>
+</body>
+</html>
